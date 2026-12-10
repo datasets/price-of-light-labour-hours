@@ -1,0 +1,189 @@
+{
+  "name": "price-of-light-labour-hours",
+  "title": "Historical Price of Light",
+  "description": "The work needed to buy 1,000 lumen-hours of light in the United States, 1800–1992, plus UK lighting prices and use, 1800–2000. Frozen transcriptions of Nordhaus (1996) and Fouquet and Pearson (2006).",
+  "profile": "data-package",
+  "status": "structured",
+  "version": "1.0.0",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "CC0 for this factual transcription and dataset packaging; source articles retain their own copyright.",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "William D. Nordhaus (1996), Do Real-Output and Real-Wage Measures Capture Reality? The History of Lighting Suggests Not, Table 1.4",
+      "path": "https://www.nber.org/system/files/chapters/c6064/c6064.pdf"
+    },
+    {
+      "title": "Retrieved copy of the Nordhaus chapter; Table 1.4 on PDF pages 19 and 21",
+      "path": "https://lucept.com/wp-content/uploads/2014/11/william-nordhaus-the-cost-of-light.pdf"
+    },
+    {
+      "title": "Roger Fouquet and Peter J. G. Pearson (2006), Seven Centuries of Energy Services: The Price and Use of Light in the United Kingdom (1300–2000), Table 3",
+      "path": "https://doi.org/10.5547/ISSN0195-6574-EJ-Vol27-No1-8"
+    },
+    {
+      "title": "Retrieved copy of Fouquet and Pearson (2006), Table 3, printed page 168",
+      "path": "https://www.csbg.ca/BofD/2006%20Fouquet%20-%207%20Centuries%20Light%20Energy.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "us-benchmark-prices": {
+          "minRows": 25,
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "uk-prices-and-use": {
+          "minRows": 5,
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "us-benchmark-prices",
+      "path": "data/nordhaus-light-prices.csv",
+      "title": "US light prices and labour cost, 1800–1992",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Benchmark year printed in Nordhaus Table 1.4; irregular observations, not an annual series.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nominal_cents_per_1000_lumen_hours",
+            "type": "number",
+            "description": "US cents in current prices per 1,000 lumen-hours; marginal fuel/electricity cost only. Table 1.4 column (1).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "real_1992_cents_per_1000_lumen_hours",
+            "type": "number",
+            "description": "US cents in 1992 prices per 1,000 lumen-hours, deflated using the historical CPI series employed by Nordhaus; Table 1.4 column (2).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "labour_hours_per_1000_lumen_hours",
+            "type": "number",
+            "description": "Hours of work required to earn the marginal fuel cost of 1,000 lumen-hours; selected historical US wage series and changing lighting technologies, not labour physically used to produce light. Table 1.4 column (4).",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    },
+    {
+      "name": "uk-prices-and-use",
+      "path": "data/fouquet-pearson-uk-lighting.csv",
+      "title": "UK lighting fuel prices, light prices and consumption, 1800–2000",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Half-century benchmarks selected from Fouquet and Pearson (2006), Table 3.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "fuel_price_2000_pence_per_kwh",
+            "type": "number",
+            "description": "Price of lighting fuel/energy source, pence in year-2000 money per kWh, as printed in Table 3. Rounded historical aggregate, with fuel mix changing.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_price_2000_gbp_per_million_lumen_hours",
+            "type": "number",
+            "description": "Price of lighting services, pounds sterling in year-2000 money per million lumen-hours. Marginal fuel cost; excludes capital, labour, health and environmental costs.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "light_consumption_million_lumen_hours_per_capita",
+            "type": "number",
+            "description": "Annual consumption of light per capita, million lumen-hours. All lighting uses, not only households. Rounded levels, not the separately printed index column.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "work-for-light",
+      "title": "Hours of work to buy 1,000 lumen-hours, United States, 1800–1992",
+      "description": "Fuel cost relative to selected historical wages; log scale. The 1990 point uses a filament lamp and 1992 a compact fluorescent. Connected benchmarks are not annual observations.",
+      "resourceName": "us-benchmark-prices",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 72,
+        "marginRight": 30,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "type": "log",
+          "label": "Hours per 1,000 lumen-hours",
+          "grid": true
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "labour_hours_per_1000_lumen_hours",
+            "stroke": "#111827"
+          },
+          {
+            "type": "dot",
+            "x": "year",
+            "y": "labour_hours_per_1000_lumen_hours",
+            "fill": "#111827",
+            "r": 3
+          }
+        ]
+      }
+    }
+  ]
+}

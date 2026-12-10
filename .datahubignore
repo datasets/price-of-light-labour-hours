@@ -1,0 +1,8 @@
+archive/
+scripts/
+FACT.md
+AGENTS.md
+package*.json
+node_modules/
+.github/
+PROVENANCE.md

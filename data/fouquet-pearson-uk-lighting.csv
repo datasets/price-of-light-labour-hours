@@ -1,0 +1,6 @@
+year,fuel_price_2000_pence_per_kwh,light_price_2000_gbp_per_million_lumen_hours,light_consumption_million_lumen_hours_per_capita
+1800,25,6630,0.00320
+1850,10,1775,0.0127
+1900,6,276,0.2740
+1950,10,10,4.94
+2000,4,1.7,21.25
