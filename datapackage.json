@@ -1,7 +1,7 @@
 {
   "name": "price-of-light-labour-hours",
   "title": "Historical Price of Light",
-  "description": "The work needed to buy 1,000 lumen-hours of light in the United States, 1800–1992, plus UK lighting prices and use, 1800–2000. Frozen transcriptions of Nordhaus (1996) and Fouquet and Pearson (2006).",
+  "description": "The work needed to buy 1,000 lumen-hours of light in the United States, 1800\u20131992, plus UK lighting prices and use, 1800\u20132000. Frozen transcriptions of Nordhaus (1996) and Fouquet and Pearson (2006).",
   "profile": "data-package",
   "status": "structured",
   "version": "1.0.0",
@@ -22,7 +22,7 @@
       "path": "https://lucept.com/wp-content/uploads/2014/11/william-nordhaus-the-cost-of-light.pdf"
     },
     {
-      "title": "Roger Fouquet and Peter J. G. Pearson (2006), Seven Centuries of Energy Services: The Price and Use of Light in the United Kingdom (1300–2000), Table 3",
+      "title": "Roger Fouquet and Peter J. G. Pearson (2006), Seven Centuries of Energy Services: The Price and Use of Light in the United Kingdom (1300\u20132000), Table 3",
       "path": "https://doi.org/10.5547/ISSN0195-6574-EJ-Vol27-No1-8"
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "us-benchmark-prices",
       "path": "data/nordhaus-light-prices.csv",
-      "title": "US light prices and labour cost, 1800–1992",
+      "title": "US light prices and labour cost, 1800\u20131992",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -102,7 +102,7 @@
     {
       "name": "uk-prices-and-use",
       "path": "data/fouquet-pearson-uk-lighting.csv",
-      "title": "UK lighting fuel prices, light prices and consumption, 1800–2000",
+      "title": "UK lighting fuel prices, light prices and consumption, 1800\u20132000",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -151,7 +151,7 @@
   "views": [
     {
       "name": "work-for-light",
-      "title": "Hours of work to buy 1,000 lumen-hours, United States, 1800–1992",
+      "title": "Hours of work to buy 1,000 lumen-hours, United States, 1800\u20131992",
       "description": "Fuel cost relative to selected historical wages; log scale. The 1990 point uses a filament lamp and 1992 a compact fluorescent. Connected benchmarks are not annual observations.",
       "resourceName": "us-benchmark-prices",
       "specType": "plot",
@@ -166,7 +166,20 @@
         "y": {
           "type": "log",
           "label": "Hours per 1,000 lumen-hours",
-          "grid": true
+          "grid": true,
+          "ticks": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1,
+            10
+          ],
+          "tickFormat": ".4~f",
+          "domain": [
+            0.0001,
+            10
+          ]
         },
         "marks": [
           {
