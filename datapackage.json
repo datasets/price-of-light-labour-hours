@@ -1,7 +1,7 @@
 {
   "name": "price-of-light-labour-hours",
-  "title": "Historical Price of Light",
-  "description": "Hours of work needed to buy 1,000 lumen-hours of light in the US, 1800\u20131992 (5.4 hours to under half a second), plus UK lighting prices and use, 1800\u20132000.",
+  "title": "The price of light since 1800",
+  "description": "Hours of work needed to buy 1,000 lumen-hours of light in the US, 1800–1992 (5.4 hours to under half a second), plus UK lighting prices and use, 1800–2000.",
   "profile": "data-package",
   "status": "structured",
   "version": "1.0.0",
@@ -22,7 +22,7 @@
       "path": "https://lucept.com/wp-content/uploads/2014/11/william-nordhaus-the-cost-of-light.pdf"
     },
     {
-      "title": "Roger Fouquet and Peter J. G. Pearson (2006), Seven Centuries of Energy Services: The Price and Use of Light in the United Kingdom (1300\u20132000), Table 3",
+      "title": "Roger Fouquet and Peter J. G. Pearson (2006), Seven Centuries of Energy Services: The Price and Use of Light in the United Kingdom (1300–2000), Table 3",
       "path": "https://doi.org/10.5547/ISSN0195-6574-EJ-Vol27-No1-8"
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "us-benchmark-prices",
       "path": "data/nordhaus-light-prices.csv",
-      "title": "US light prices and labour cost, 1800\u20131992",
+      "title": "US light prices and labour cost, 1800–1992",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -102,7 +102,7 @@
     {
       "name": "uk-prices-and-use",
       "path": "data/fouquet-pearson-uk-lighting.csv",
-      "title": "UK lighting fuel prices, light prices and consumption, 1800\u20132000",
+      "title": "UK lighting fuel prices, light prices and consumption, 1800–2000",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -151,51 +151,89 @@
   "views": [
     {
       "name": "work-for-light",
-      "title": "Hours of work to buy 1,000 lumen-hours, United States, 1800\u20131992",
-      "description": "Fuel cost relative to selected historical wages; log scale. The 1990 point uses a filament lamp and 1992 a compact fluorescent. Connected benchmarks are not annual observations.",
-      "resourceName": "us-benchmark-prices",
-      "specType": "plot",
+      "title": "Work needed to buy an evening's light: five hours in 1800, half a second by 1992",
+      "description": "US work time to buy 1,000 lumen-hours, about what one modern bulb gives in an hour. Log scale; points are Nordhaus's benchmark years, not annual observations.",
+      "resources": [
+        "us-benchmark-prices"
+      ],
+      "specType": "vega-lite",
       "spec": {
-        "height": 380,
-        "marginLeft": 72,
-        "marginRight": 30,
-        "x": {
-          "label": null,
-          "tickFormat": "d"
-        },
-        "y": {
-          "type": "log",
-          "label": "Hours per 1,000 lumen-hours",
-          "grid": true,
-          "ticks": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1,
-            10
-          ],
-          "tickFormat": ".4~f",
-          "domain": [
-            0.0001,
-            10
-          ]
-        },
-        "marks": [
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "transform": [
           {
-            "type": "line",
-            "x": "year",
-            "y": "labour_hours_per_1000_lumen_hours",
-            "stroke": "#111827"
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
           },
           {
-            "type": "dot",
-            "x": "year",
-            "y": "labour_hours_per_1000_lumen_hours",
-            "fill": "#111827",
-            "r": 3
+            "calculate": "toNumber(datum.labour_hours_per_1000_lumen_hours)*3600",
+            "as": "sec"
           }
-        ]
+        ],
+        "mark": {
+          "type": "line",
+          "color": "#1d4ed8",
+          "strokeWidth": 2.5,
+          "point": {
+            "filled": true,
+            "fill": "#1d4ed8",
+            "size": 30
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1800,
+                1992
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 6
+            }
+          },
+          "y": {
+            "field": "sec",
+            "type": "quantitative",
+            "scale": {
+              "type": "log",
+              "domain": [
+                0.3,
+                40000
+              ]
+            },
+            "axis": {
+              "title": "Work time (log scale)",
+              "values": [
+                1,
+                10,
+                60,
+                600,
+                3600,
+                36000
+              ],
+              "labelExpr": "datum.value < 60 ? datum.value + ' sec' : datum.value < 3600 ? datum.value/60 + ' min' : datum.value == 3600 ? '1 hour' : '10 hours'"
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
+        }
       }
     }
   ]
