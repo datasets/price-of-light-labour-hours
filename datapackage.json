@@ -1,7 +1,7 @@
 {
   "name": "price-of-light-labour-hours",
   "title": "Historical Price of Light",
-  "description": "The work needed to buy 1,000 lumen-hours of light in the United States, 1800\u20131992, plus UK lighting prices and use, 1800\u20132000. Frozen transcriptions of Nordhaus (1996) and Fouquet and Pearson (2006).",
+  "description": "Hours of work needed to buy 1,000 lumen-hours of light in the US, 1800\u20131992 (5.4 hours to under half a second), plus UK lighting prices and use, 1800\u20132000.",
   "profile": "data-package",
   "status": "structured",
   "version": "1.0.0",
