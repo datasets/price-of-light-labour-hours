@@ -151,7 +151,7 @@
   "views": [
     {
       "name": "work-for-light",
-      "title": "Work needed to buy an evening's light: five hours in 1800, half a second by 1992",
+      "title": "An hour of a modern bulb's light took five hours of work to buy in 1800 and half a second by 1992",
       "description": "US work time to buy 1,000 lumen-hours, about what one modern bulb gives in an hour. Log scale; points are Nordhaus's benchmark years, not annual observations.",
       "resources": [
         "us-benchmark-prices"
