@@ -173,11 +173,11 @@
         ],
         "mark": {
           "type": "line",
-          "color": "#1d4ed8",
+          "color": "#111827",
           "strokeWidth": 2.5,
           "point": {
             "filled": true,
-            "fill": "#1d4ed8",
+            "fill": "#111827",
             "size": 30
           }
         },
