@@ -6,6 +6,10 @@ Historical estimates of the fuel cost of artificial light: 25 US benchmarks from
 - **Light got cheaper much faster than fuel.** In Fouquet and Pearson's UK reconstruction, the real price of lighting fuel fell roughly sixfold between 1800 and 2000. The fuel cost of a fixed amount of light fell 3,900-fold.
 - **People used much more light.** Estimated UK lighting consumption per person rose from 3,200 lumen-hours a year in 1800 to about 21 million in 2000, roughly 6,600 times as much.
 
+## Stories from this data
+
+- [Did the light bulb make light cheap?](https://datahub.io/blog/how-light-got-cheap): In 1800 an American worked five hours for the light a bulb gives in an hour; by 1992, under half a second.
+
 ## Data
 
 | File | Coverage | Measures |
